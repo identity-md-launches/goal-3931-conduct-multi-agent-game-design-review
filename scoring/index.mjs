@@ -1,6 +1,7 @@
 // Public entry point of the zero-dependency Latch & Pot scorer. ESM, no build step.
 //   import { createScorer, attachAuthorHook, cueFor } from './scoring/index.mjs'
 export { createScorer, DEFAULT_RULE, RANK_PERMILLE } from './core.mjs'
+export { LADDER, LADDER_PERMILLE } from './ladder.mjs'
 export { makePot } from './pot.mjs'
 export { bloomRule } from './bloom.mjs'
 export { bloomPotential, closedCorners, kindKey, components, islands, allComplete, V_TABLE } from './geometry.mjs'

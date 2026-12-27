@@ -1,0 +1,87 @@
+{
+  "title": "Bound (Puzzle) difficulty ladder",
+  "study": {
+    "mode": "Bound",
+    "game": "https://planes-cc01.imd.site/",
+    "startsPerSet": 20,
+    "startsFrozen": true,
+    "policies": {
+      "A": "leftmost legal placement",
+      "B": "tightest corner first"
+    },
+    "placementCap": "4n",
+    "d": "1 - k/c when solved, 1 at cap",
+    "provenance": "Summary rows supplied by the task brief. Raw runs were not available and were not rerun. Set names and the 1-based index match the live game bundle, read 2026-12-27, which also supplied the family labels.",
+    "humanParticipants": 0
+  },
+  "fields": {
+    "nPermille": "N x 1000, the mean of three A size-cell means of d",
+    "aSolves": "starts solved by A, of 20",
+    "bSolves": "starts solved by B, of bScorable",
+    "bScorable": "scorable B rows",
+    "solvedByEither": "U, starts solved by A or B, of 20",
+    "xIfMissingBSolved": "X if every unscorable B row had been a solve on a start not yet solved, a lower bound",
+    "tierIfMissingBSolved": "tier at that lower bound"
+  },
+  "rule": {
+    "x": "(N + 1 - U/20)/2",
+    "order": "ascending x, then N, then ID",
+    "tier": "min(4, floor(5x))",
+    "factorPermille": "1000 + 50*tier when ranked, otherwise 1000"
+  },
+  "flags": {
+    "thin-B": "bScorable < 10",
+    "strategy-sensitive": "aSolves <= 2 and bSolves >= 12"
+  },
+  "statuses": {
+    "ranked": "complete study rows",
+    "incomplete": "incomplete A rows",
+    "unplayed": "not yet played",
+    "control": "excluded trivial control"
+  },
+  "sets": [
+    {"id":1,"name":"Hat","family":"Aperiodic","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":2,"name":"Turtle","family":"Aperiodic","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":3,"name":"Spectre","family":"Aperiodic","status":"ranked","input":{"nPermille":729,"aSolves":8,"bSolves":5,"bScorable":5,"solvedByEither":8},"derived":{"rank":15,"x":0.6645,"tier":3,"factorPermille":1150,"flags":["thin-B"],"xIfMissingBSolved":0.3645,"tierIfMissingBSolved":1}},
+    {"id":4,"name":"Hat + Turtle","family":"Aperiodic","status":"incomplete","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":5,"name":"Penrose P1","family":"Aperiodic","status":"ranked","input":{"nPermille":1000,"aSolves":0,"bSolves":17,"bScorable":19,"solvedByEither":17},"derived":{"rank":11,"x":0.575,"tier":2,"factorPermille":1100,"flags":["strategy-sensitive"],"xIfMissingBSolved":0.55,"tierIfMissingBSolved":2}},
+    {"id":6,"name":"Penrose P2","family":"Aperiodic","status":"ranked","input":{"nPermille":917,"aSolves":2,"bSolves":13,"bScorable":18,"solvedByEither":14},"derived":{"rank":13,"x":0.6085,"tier":3,"factorPermille":1150,"flags":["strategy-sensitive"],"xIfMissingBSolved":0.5585,"tierIfMissingBSolved":2}},
+    {"id":7,"name":"Penrose P3","family":"Aperiodic","status":"ranked","input":{"nPermille":683,"aSolves":9,"bSolves":15,"bScorable":17,"solvedByEither":15},"derived":{"rank":8,"x":0.4665,"tier":2,"factorPermille":1100,"flags":[],"xIfMissingBSolved":0.3915,"tierIfMissingBSolved":1}},
+    {"id":8,"name":"Ammann-Beenker","family":"Aperiodic","status":"ranked","input":{"nPermille":329,"aSolves":16,"bSolves":14,"bScorable":15,"solvedByEither":17},"derived":{"rank":4,"x":0.2395,"tier":1,"factorPermille":1050,"flags":[],"xIfMissingBSolved":0.1645,"tierIfMissingBSolved":0}},
+    {"id":9,"name":"Heptagonal","family":"Aperiodic","status":"ranked","input":{"nPermille":780,"aSolves":6,"bSolves":7,"bScorable":12,"solvedByEither":9},"derived":{"rank":16,"x":0.665,"tier":3,"factorPermille":1150,"flags":[],"xIfMissingBSolved":0.465,"tierIfMissingBSolved":2}},
+    {"id":10,"name":"Dodecagonal","family":"Aperiodic","status":"ranked","input":{"nPermille":704,"aSolves":7,"bSolves":15,"bScorable":17,"solvedByEither":16},"derived":{"rank":7,"x":0.452,"tier":2,"factorPermille":1100,"flags":[],"xIfMissingBSolved":0.377,"tierIfMissingBSolved":1}},
+    {"id":11,"name":"Sphinx","family":"Substitution","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":12,"name":"Half-hex","family":"Substitution","status":"ranked","input":{"nPermille":404,"aSolves":15,"bSolves":12,"bScorable":20,"solvedByEither":16},"derived":{"rank":6,"x":0.302,"tier":1,"factorPermille":1050,"flags":[],"xIfMissingBSolved":0.302,"tierIfMissingBSolved":1}},
+    {"id":13,"name":"Chair","family":"Substitution","status":"ranked","input":{"nPermille":746,"aSolves":6,"bSolves":11,"bScorable":17,"solvedByEither":11},"derived":{"rank":12,"x":0.598,"tier":2,"factorPermille":1100,"flags":[],"xIfMissingBSolved":0.523,"tierIfMissingBSolved":2}},
+    {"id":14,"name":"Domino","family":"Substitution","status":"control","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":15,"name":"L-tetromino","family":"Polyomino","status":"ranked","input":{"nPermille":709,"aSolves":9,"bSolves":15,"bScorable":16,"solvedByEither":15},"derived":{"rank":9,"x":0.4795,"tier":2,"factorPermille":1100,"flags":[],"xIfMissingBSolved":0.3795,"tierIfMissingBSolved":1}},
+    {"id":16,"name":"P-pentomino","family":"Polyomino","status":"ranked","input":{"nPermille":937,"aSolves":2,"bSolves":8,"bScorable":15,"solvedByEither":8},"derived":{"rank":20,"x":0.7685,"tier":3,"factorPermille":1150,"flags":[],"xIfMissingBSolved":0.6435,"tierIfMissingBSolved":3}},
+    {"id":17,"name":"Dog","family":"Polyomino","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":18,"name":"Triangles","family":"Uniform","status":"control","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":19,"name":"Squares","family":"Uniform","status":"control","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":20,"name":"Hexagons","family":"Uniform","status":"control","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":21,"name":"Trihexagonal","family":"Uniform","status":"ranked","input":{"nPermille":0,"aSolves":20,"bSolves":5,"bScorable":5,"solvedByEither":20},"derived":{"rank":1,"x":0,"tier":0,"factorPermille":1000,"flags":["thin-B"],"xIfMissingBSolved":0,"tierIfMissingBSolved":0}},
+    {"id":22,"name":"Truncated square","family":"Uniform","status":"ranked","input":{"nPermille":1000,"aSolves":0,"bSolves":4,"bScorable":4,"solvedByEither":4},"derived":{"rank":22,"x":0.9,"tier":4,"factorPermille":1200,"flags":["thin-B"],"xIfMissingBSolved":0.5,"tierIfMissingBSolved":2}},
+    {"id":23,"name":"Truncated hexagonal","family":"Uniform","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":24,"name":"Rhombitrihexagonal","family":"Uniform","status":"ranked","input":{"nPermille":1000,"aSolves":0,"bSolves":3,"bScorable":3,"solvedByEither":3},"derived":{"rank":23,"x":0.925,"tier":4,"factorPermille":1200,"flags":["thin-B"],"xIfMissingBSolved":0.5,"tierIfMissingBSolved":2}},
+    {"id":25,"name":"Truncated trihexagonal","family":"Uniform","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":26,"name":"Snub square","family":"Uniform","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":27,"name":"Snub hexagonal","family":"Uniform","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":28,"name":"Elongated triangular","family":"Uniform","status":"ranked","input":{"nPermille":1000,"aSolves":0,"bSolves":0,"bScorable":0,"solvedByEither":0},"derived":{"rank":25,"x":1,"tier":4,"factorPermille":1200,"flags":["thin-B"],"xIfMissingBSolved":0.5,"tierIfMissingBSolved":2}},
+    {"id":29,"name":"Rhombille","family":"Dual","status":"ranked","input":{"nPermille":124,"aSolves":20,"bSolves":7,"bScorable":7,"solvedByEither":20},"derived":{"rank":3,"x":0.062,"tier":0,"factorPermille":1000,"flags":["thin-B"],"xIfMissingBSolved":0.062,"tierIfMissingBSolved":0}},
+    {"id":30,"name":"Tetrakis square","family":"Dual","status":"ranked","input":{"nPermille":692,"aSolves":11,"bSolves":7,"bScorable":7,"solvedByEither":14},"derived":{"rank":10,"x":0.496,"tier":2,"factorPermille":1100,"flags":["thin-B"],"xIfMissingBSolved":0.346,"tierIfMissingBSolved":1}},
+    {"id":31,"name":"Triakis triangular","family":"Dual","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":32,"name":"Deltoidal trihexagonal","family":"Dual","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":33,"name":"Kisrhombille","family":"Dual","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":34,"name":"Cairo pentagonal","family":"Dual","status":"ranked","input":{"nPermille":978,"aSolves":1,"bSolves":7,"bScorable":12,"solvedByEither":8},"derived":{"rank":21,"x":0.789,"tier":3,"factorPermille":1150,"flags":[],"xIfMissingBSolved":0.589,"tierIfMissingBSolved":2}},
+    {"id":35,"name":"Floret pentagonal","family":"Dual","status":"ranked","input":{"nPermille":901,"aSolves":3,"bSolves":8,"bScorable":13,"solvedByEither":9},"derived":{"rank":18,"x":0.7255,"tier":3,"factorPermille":1150,"flags":[],"xIfMissingBSolved":0.5505,"tierIfMissingBSolved":2}},
+    {"id":36,"name":"Prismatic pentagonal","family":"Dual","status":"ranked","input":{"nPermille":0,"aSolves":20,"bSolves":13,"bScorable":13,"solvedByEither":20},"derived":{"rank":2,"x":0,"tier":0,"factorPermille":1000,"flags":[],"xIfMissingBSolved":0,"tierIfMissingBSolved":0}},
+    {"id":37,"name":"Enneagonal","family":"Aperiodic","status":"ranked","input":{"nPermille":933,"aSolves":2,"bSolves":13,"bScorable":18,"solvedByEither":13},"derived":{"rank":14,"x":0.6415,"tier":3,"factorPermille":1150,"flags":["strategy-sensitive"],"xIfMissingBSolved":0.5915,"tierIfMissingBSolved":2}},
+    {"id":38,"name":"Hendecagonal","family":"Aperiodic","status":"ranked","input":{"nPermille":929,"aSolves":2,"bSolves":8,"bScorable":15,"solvedByEither":8},"derived":{"rank":19,"x":0.7645,"tier":3,"factorPermille":1150,"flags":[],"xIfMissingBSolved":0.6395,"tierIfMissingBSolved":3}},
+    {"id":39,"name":"Golden triangles","family":"Aperiodic","status":"ranked","input":{"nPermille":1000,"aSolves":0,"bSolves":1,"bScorable":9,"solvedByEither":1},"derived":{"rank":24,"x":0.975,"tier":4,"factorPermille":1200,"flags":["thin-B"],"xIfMissingBSolved":0.7,"tierIfMissingBSolved":3}},
+    {"id":40,"name":"Pinwheel","family":"Aperiodic","status":"ranked","input":{"nPermille":952,"aSolves":1,"bSolves":12,"bScorable":18,"solvedByEither":12},"derived":{"rank":17,"x":0.676,"tier":3,"factorPermille":1150,"flags":["strategy-sensitive"],"xIfMissingBSolved":0.626,"tierIfMissingBSolved":3}},
+    {"id":41,"name":"Tile (1,1)","family":"Aperiodic","status":"incomplete","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}},
+    {"id":42,"name":"T-tetromino","family":"Polyomino","status":"ranked","input":{"nPermille":434,"aSolves":13,"bSolves":15,"bScorable":18,"solvedByEither":19},"derived":{"rank":5,"x":0.242,"tier":1,"factorPermille":1050,"flags":[],"xIfMissingBSolved":0.217,"tierIfMissingBSolved":1}},
+    {"id":43,"name":"Pythagorean","family":"Uniform","status":"unplayed","input":null,"derived":{"rank":null,"x":null,"tier":null,"factorPermille":1000,"flags":[],"xIfMissingBSolved":null,"tierIfMissingBSolved":null}}
+  ]
+}
