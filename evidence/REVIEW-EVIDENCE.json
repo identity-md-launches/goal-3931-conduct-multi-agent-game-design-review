@@ -1,0 +1,238 @@
+{
+  "geometrySource": "https://planes-cc01.imd.site/#/studio",
+  "provenance": "Supplied task summaries keyed by upstream result. No interviews, human play sessions or independent reruns of the upstream studies.",
+  "supplied": {
+    "score-pitches/seams": {
+      "name": "Seamlight",
+      "percent": {
+        "contact": 75,
+        "pocket": 15,
+        "continuation": 10
+      },
+      "reported": [
+        38,
+        36
+      ],
+      "corrected": [
+        39,
+        37
+      ],
+      "risks": [
+        "pays volume",
+        "removal history can be farmed"
+      ]
+    },
+    "score-pitches/pockets": {
+      "name": "Latch",
+      "idea": "Half-rim threshold and Shatter held pot",
+      "risks": [
+        "paidSlots confiscates undo and re-lay",
+        "q=n/lays discourages experimentation",
+        "side counts mismeasure unequal edges"
+      ]
+    },
+    "score-pitches/motifs": {
+      "name": "Corner Bloom",
+      "idea": "New corner kinds with diminishing repeats",
+      "originalKindCount": 14,
+      "originalJointBonusSame3x3Totals": [
+        85,
+        55
+      ],
+      "repair": "Use current picture potential"
+    },
+    "score-pitches/chains": {
+      "name": "Keystone",
+      "idea": "Ordered neighbours",
+      "multiplierCap": 3,
+      "risks": [
+        "rote stairs",
+        "nearly automatic links"
+      ]
+    },
+    "panel-review/flow": {
+      "vote": "Latch"
+    },
+    "panel-review/fairness": {
+      "vote": "Latch"
+    },
+    "panel-review/calm": {
+      "vote": "picture-based Bloom"
+    },
+    "e02-design-checks/calm": {
+      "method": "Automated UI, engine and arithmetic checks",
+      "humanParticipants": 0,
+      "fixedPicture": {
+        "set": "Hat",
+        "tiles": 26,
+        "orders": 21
+      },
+      "latchMinMaxByH": {
+        "0.35": [
+          185,
+          220
+        ],
+        "0.40": [
+          135,
+          205
+        ],
+        "0.50": [
+          10,
+          160
+        ]
+      },
+      "bloomMinMax": [
+        315,
+        315
+      ],
+      "revisedAngleOnlyCeilings": {
+        "Hat": 325,
+        "Squares": 65
+      },
+      "limits": [
+        "Revised kinds differ from original 14-kind definition",
+        "Saturation and often weak choice change",
+        "More-than-10-sets ballot trigger untested"
+      ],
+      "inference": "Order dependence on one fixed picture supports replacing untimed Latch."
+    },
+    "e02-design-checks/flow": {
+      "smallestTestedCleanBonusBeatingLargestHitOnAllStartingBoards": 15,
+      "startingBoards": {
+        "wins": 6,
+        "total": 6
+      },
+      "additionalSimulatedStartsWithForcedTail": {
+        "wins": 100,
+        "total": 114
+      },
+      "injectedClockFixtures": {
+        "passed": 21,
+        "total": 21,
+        "expectationsCorrected": 1
+      },
+      "clear": {
+        "tapCountInvariant": 946,
+        "simulations": 946,
+        "sets": 43
+      },
+      "limits": [
+        "Fixed Shatter deal repeats puzzle",
+        "Uneven pace",
+        "Humans untested"
+      ]
+    },
+    "e02-default-spec/default": {
+      "name": "Repaired Latch & Pot",
+      "untimedBloom": [
+        "Free-Lay",
+        "Grow",
+        "Bound",
+        "Locked"
+      ],
+      "puzzleModeKey": "Bound",
+      "untimedUnscored": [
+        "Fill",
+        "Stepped",
+        "Clear",
+        "Follow"
+      ],
+      "bloom": {
+        "V": [
+          0,
+          30,
+          40,
+          50,
+          55,
+          60,
+          65
+        ],
+        "capCount": 6,
+        "total": "max(0,P-B0)",
+        "baseline": "fixed opening potential"
+      },
+      "Shatter": {
+        "base": "5*n*(n-1), n=min(r,7)",
+        "cleanBonus": 15,
+        "cleanCondition": "r>=3 and no remaining components of size 1 or 2",
+        "standardMs": {
+          "start": 15000,
+          "cap": 20000,
+          "perFresh": 1000,
+          "rescueMinimum": 3000
+        },
+        "relaxedDurationMultiplier": 2,
+        "offExpiry": false,
+        "settle": "All surviving components cliques, bank held plus cut and remaining component bases once",
+        "dissent": "Held loss after deadline can discourage thoughtful rescues"
+      },
+      "A": {
+        "square": 40,
+        "fork": 0
+      },
+      "B": {
+        "elapsedMs": [
+          0,
+          1000,
+          4000,
+          5000,
+          6000
+        ],
+        "removed": [
+          5,
+          1,
+          5,
+          5,
+          3
+        ],
+        "islands": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "bank": [
+          0,
+          100,
+          215,
+          330,
+          330
+        ],
+        "held": [
+          100,
+          0,
+          0,
+          0,
+          30
+        ],
+        "remainingMs": [
+          15000,
+          17000,
+          19000,
+          20000,
+          19000
+        ]
+      }
+    }
+  },
+  "ladder": {
+    "status": "pending real play",
+    "sets": 43,
+    "defaultPermille": 1000,
+    "overrides": {},
+    "application": "Bound solve only"
+  },
+  "missingValidation": [
+    "human preference and difficulty",
+    "touch accuracy and latency",
+    "audio and accessible cue perception"
+  ],
+  "localVerification": {
+    "command": "node --test test/scoring/geometry.test.mjs test/scoring/pot.test.mjs test/scoring/core.test.mjs",
+    "passed": 53,
+    "failed": 0,
+    "scope": "Offline prerequisite contract tests only",
+    "additionalChecks": "In-memory Node assertions matched A, B and V against bloomRule and makePot. All nine modes opened with neutral factors for indices 0 through 42 using one synthetic square picture. This checks defaults only, without testing difficulty."
+  }
+}
