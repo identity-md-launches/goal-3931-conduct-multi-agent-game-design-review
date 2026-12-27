@@ -1,52 +1,75 @@
-# Review session · Make the next corner worth looking for
+# Review session · The centre square or the long arm?
 
-**Adopt repaired Latch & Pot** from `e02-default-spec/default` as one mode-aware default. In a building mode, try covering the score and asking where the points came from. A player should be able to point to a junction in the picture. In Shatter, the interesting question changes after each cut. Can I afford to strand that pair, and can I bring the held points home?
+The panel adopted **mode-aware Latch & Pot**. To see why, take a rectangle of squares with the middle tile missing from its bottom row. Extend an arm and you have a longer wall. Fill the gap and two junctions close at once. Which move should feel special? Now reverse the problem in Shatter. When would removing a single tile beat taking a whole cluster?
 
-This is a synthesis of supplied agent pitches, ballots and automated checks. The assessments below are design judgments. No human session was observed. Geometry comes from [Planes Studio](https://planes-cc01.imd.site/#/studio). See the [evidence record](evidence/REVIEW-EVIDENCE.json) for provenance and the [mode guide](docs/PER-MODE-TUNING.md) for implementation boundaries.
+This debate synthesizes the [agent pitches, ballots and automated checks](evidence/REVIEW-EVIDENCE.json) for [Planes](https://planes-cc01.imd.site/#/studio). The voices below summarize positions. Nobody observed human play or measured human pace, enjoyment or audio response.
 
-## What makes a move interesting?
+## Where the panel split
 
-| Supplied pitch | What the player would look for | Where it wears thin |
+**Seamlight** makes the case for touch. Slide a piece down a long channel and the new shared boundary immediately explains the score. Pocket and continuation credit distinguish close fits. Fairness objects that extending the wall keeps adding contact too. Small differences in seam length are hard to judge by eye, and removing and replacing an edge can pay twice.
+
+**Keystone**, the ordered-chain pitch, asks the player to look ahead. Turn a corner with a well-placed neighbour and the route stays alive for the next piece. Flow likes that moment of foresight. Calm points to a staircase where every link is obvious. Repeating that route gets tedious, and a player who sees the finished picture in another order loses out.
+
+**Latch & Pot** gives Flow a better decision. In construction a piece catches when enough of its rim touches the pocket. In Shatter a big cut can strand a pair and leave the award exposed. Take the pair before the clock runs out and the entire pot comes home. Fairness backs the rescue but spots three problems with construction. Counting sides misreads unequal lengths, remembering paid slots penalizes undo and re-lay, and charging for extra attempts discourages trying a flip.
+
+**Corner Bloom** wins Calm's vote. Flip a tile into a notch and discover an unfamiliar cycle of angles around a closed point. Repeats matter less. But the original joint bonus makes it profitable to delay one closure until another is ready. Calm would score the finished picture, even if that means giving up the thrill of a double.
+
+**Decision.** Flow and Fairness voted for Latch. Calm's objection changes what ships. Automated checks rebuilt the same 26-tile Hat picture in 21 orders. All three tested rim thresholds gave varying totals. Picture-based Bloom returned 315 every time. This defeats equal credit at a fixed opening for the original Latch, though the separate ballot criterion concerning more than ten sets remains untested. Keep the pot for removals and use Bloom for construction within one default. The original motif catalogue gives way to angle cycles. Calm still worries that a familiar corner stops feeling special early on a uniform board. Let the player hide the total.
+
+## Where time belongs
+
+| Mode | Tempo | Panel reasoning |
 | --- | --- | --- |
-| `score-pitches/seams` · Seamlight | Contact 75%, pocket 15%, continuation 10%. A long shared boundary makes a snug fit legible immediately. | More building pays for volume. Removal history permits farming. The supplied arithmetic corrects 38/36 to **39/37**. Small differences are hard to read off the board. |
-| `score-pitches/pockets` · Latch | Cross a half-rim threshold to close a pocket. In Shatter, leave points held until the fragments are safe. | Counting sides misreads unequal lengths. Original paidSlots confiscates the reward on undo and re-lay. The q = n/lays efficiency term taxes experiments while thinking. |
-| `score-pitches/motifs` · Corner Bloom | Discover a new kind of closed corner, then get smaller returns for repeats. A flip can reveal a junction the player has never made. | The original joint bonus gives **85 versus 55** for the same 3×3 picture. Batching closures becomes a chore. A potential over the final picture removes that incentive. |
-| `score-pitches/chains` · Keystone | Plan an ordered sequence of neighbouring plays with a multiplier capped at 3×. A switch of direction can save a link. | A rote staircase can keep paying. Where links are nearly automatic the multiplier celebrates routine, and elsewhere it dictates construction order. |
+| Free-Lay | Untimed, serene | Walk away, erase an arm and try its reflection without losing thinking time. |
+| Grow | Untimed, serene | Inspect the new frontier after automatic growth before choosing a junction. |
+| Fill | Untimed, unscored | A single decision can animate many placements. Let the pattern unfold quietly. |
+| Bound (Puzzle) | Untimed, serene | Test substitutions against the silhouette. Freeze the result at solve. |
+| Stepped | Untimed, unscored | The pause between steps is the player's chance to see what changed. |
+| Clear | Untimed, unscored | Tap count was invariant in all 946 simulations across 43 sets. Speed would mostly test fingers. |
+| Shatter | Timed and paced by default | The exposed pot makes a small rescue urgent while a bigger cut tempts you away. |
+| Follow | Untimed, unscored | Trace the next constraint at leisure, even when the picture stays still. |
+| Locked | Untimed, serene | A blocked approach invites a second look at the fit. |
 
-### How the votes translated into a decision
+## What a move is worth
 
-`panel-review/flow` and `panel-review/fairness` chose Latch. Its strongest moment is a rescue where the apparently tiny move matters more than the largest available hit. `panel-review/calm` chose picture-based Bloom. That position protects the freedom to erase, explore a reflection, walk away and rebuild. The two Latch votes establish the starting preference. The repair preserves the pot and adopts the calm minority's test for construction.
+**Construction.** Group closed junctions by their cyclic angles, treating turns and reflections alike. Sum each kind's value to get P. Fix B0 at opening, including imports. Changed player pictures score max(0, P − B0) before any Bound adjustment. Automatic changes alone preserve the total.
 
-In `e02-design-checks/calm`, automated UI, engine and arithmetic checks replayed the same 26-tile Hat picture in 21 orders. Latch ranged from 185–220 at h = .35, 135–205 at .40 and 10–160 at .50. Bloom gave **315 in every order**. Moving the threshold never restored invariance here. One counterexample defeats the promise of equal credit for equal pictures at a fixed opening. It does **not** establish the ballots' separate more-than-10-sets trigger, which remains untested.
+Bloom values for counts zero through six are **0, 30, 40, 50, 55, 60, 65**. Further repeats add nothing.
 
-The repair has a cost. Angle-only Bloom differs from the original 14-kind definition. Its reported ceilings are 325 on Hat and 65 on Squares. A familiar corner often changes little about the next choice, especially after saturation. Keep the readout quiet and allow a finished-looking board to be enough. Comparing raw totals across sets would overstate what those numbers mean.
+Discovery is worth three early repeats. Two early repeats let a pattern develop, then smaller steps ease into the ceiling. On the opening example with a three-wide top row and no prior closures, the centre earns **40** for two junctions of one kind. The arm earns nothing. Erase and restore the centre and the same value returns.
 
-## One rule for each kind of decision
+**Shatter.** Count surviving connected components of one or two tiles as islands. Hold points while any remain. Once none remain, move the whole award and everything held into the bank.
 
-**Free-Lay, Grow, Locked and Bound (Puzzle)** are untimed. For each kind of closed junction, value its count from zero through six at **0, 30, 40, 50, 55, 60, 65**, flat thereafter. Sum to P and show max(0, P − B0), with B0 fixed at opening. The first 30 makes discovery worth three early repeats. Two more at 10 leave room to develop a pattern, then three at 5 soften the stop. These are design weights, with no claim of optimal human response. Erasing can lower the score and restoring the picture restores the value. Bound locks at solve.
+The cut rule is **r = min(removed, 7), base = 5r(r−1), bonus = 15 if r ≥ 3 and no islands remain**.
 
-**Example A.** Start with a square at (0,0). Lay (1,0), (2,0), (0,1), (2,1) for four zero changes. Filling (1,1) closes two four-right-angle junctions of the same kind for 30 + 10 = **40**. Taking the fork to (3,0) closes neither for **0**. The centre is worth seeing even if the player takes all afternoon.
+The rising base makes a sweep attractive. The cap keeps one giant cut from deciding everything. The clean bonus was the smallest tested that let the clean policy beat largest-hit on all six starting boards. With forced settlement it won 100 of 114 additional simulated starts. Once every surviving component is a clique, add each component's capped base once and bank everything. The interesting choices are over. Leave cleanup playable.
 
-**Fill, Stepped, Clear and Follow** remain untimed and unscored. Respectively, let the fill unfold, let the player choose when to advance, let clearing be its own finish and leave room to inspect the next constraint. In `e02-design-checks/flow`, Clear tap count was invariant in 946/946 simulations across 43 sets. A clock there would mostly measure input speed.
+Standard starts on the first scored cut. Later cuts of at least three that leave no more islands grant time per fresh tile. Clearing all islands with points held and a fresh tile qualifies even on a singleton. Use the larger grant up to the cap.
 
-**Shatter alone** gets pace pressure. For r removed tiles let r′ = min(r, 7). Score **5r′(r′−1)** plus **15** for removing at least three with no surviving singleton or pair components. The curve pays 0, 10, 30, 60, 100, 150, 210 and stops growing so a huge sweep cannot dominate indefinitely. A clean three earns 45. Leaving an island holds the award. Clearing all islands banks the whole pot. A fresh rescue can also buy time. When every remaining component is a clique, settle its inevitable base value once and bank everything. Repetitive cleanup can wait.
+| Pace | Start | Cap | Per fresh tile | Rescue minimum |
+| --- | ---: | ---: | ---: | ---: |
+| standard | 15 s | 20 s | 1 s | 3 s |
+| relaxed | 30 s | 40 s | 2 s | 6 s |
+| off | No clock | — | — | — |
 
-**Example B** uses fresh cuts and no forced settlement. Standard begins at the first cut with 15 seconds and caps at 20. Relaxed doubles both and all grants.
+Try opening with a five-tile cut that strands a singleton. It puts **100** at risk. Removing that singleton adds no base yet secures everything and gives time to plan again. That's the electric move Flow wanted. **Dissent remains** over losing held points at expiry. Show both amounts separately and offer off for the same decisions without clock loss. Fixed deals repeat, simulated pacing was uneven and the [timing presets](docs/PER-MODE-TUNING.md) still need human trials.
 
-| Elapsed seconds | Cut | Islands left | Bank | Held | Seconds left | Why |
-| ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 0 | 5 | 1 | 0 | 100 | 15 | Opening cut, exposed pot |
-| 1 | 1 | 0 | 100 | 0 | 17 | Zero base, rescue adds 3 seconds |
-| 4 | 5 | 0 | 215 | 0 | 19 | 100 + 15 and 5 seconds |
-| 5 | 5 | 0 | 330 | 0 | 20 | Another 115, only 2 seconds fit |
-| 6 | 3 | 1 | 330 | 30 | 19 | New island, no refill |
+## Fairness returns with the Bound ladder
 
-The flow check found +15 the smallest tested clean bonus beating largest-hit on 6/6 starting boards. With forced-tail settlement the policy won 100/114 additional simulated starts. The remaining cases matter. There is still a reason to read the board. All 21 injected clock fixtures passed after one expectation correction. A fixed deal repeats the puzzle and pacing was uneven. None of this measures human excitement.
+Should a stubborn silhouette pay more? The [ordered ladder](DIFFICULTY-LADDER.md) ranks 25 of 43 sets from [supplied scripted results](evidence/BOUND-LADDER.json). On frozen starts A took the leftmost legal move and B filled the tightest corner first. The difficulty index averages A's difficulty measure with the fraction of starts neither solved. These are summary rows. Raw plays were unavailable.
 
-**Outstanding dissent.** Losing held points at expiry can make a careful player regret trying a difficult rescue. Retain the risk for timed play, show secured and held amounts separately, and offer Off with the same geometry and no clock loss. No streak obligations, chores, login loops, currency or rewards for time spent.
+| Tier | Bound factor | Sets in rank order |
+| --- | ---: | --- |
+| 0 | 1000‰ | Trihexagonal, Prismatic pentagonal, Rhombille |
+| 1 | 1050‰ | Ammann-Beenker, T-tetromino, Half-hex |
+| 2 | 1100‰ | Dodecagonal, Penrose P3, L-tetromino, Tetrakis square, Penrose P1, Chair |
+| 3 | 1150‰ | Penrose P2, Enneagonal, Spectre, Heptagonal, Pinwheel, Floret pentagonal, Hendecagonal, P-pentomino, Cairo pentagonal |
+| 4 | 1200‰ | Truncated square, Rhombitrihexagonal, Golden triangles, Elongated triangular |
 
-## Before claiming difficulty or delight
+**Hard aperiodics.** Golden triangles had just one solve across 20 starts. Spectre had eight. Both have thin B evidence. Penrose P2 is sensitive to strategy, with A solving 2/20 and B solving 13/18 scorable starts. Aperiodicity alone would badly predict the easier Ammann-Beenker.
 
-The empirical ladder is pending. All 43 factors are **1000‰**. Only Bound applies a factor at solve. Test nontrivial sets in real play before ordering them. Include aperiodic candidates such as Hat, Turtle, Spectre and Penrose alongside apparently simple candidates such as Chair and Sphinx. Record failed substitutions, forced dead ends, parity or chirality conflicts and concave pockets on matched starts. Separate input misses from genuine fit problems. Exclude trivial domino-like controls from the eventual ranking. These are hypotheses for finding sleepers, not observed ranks.
+**Sleepers.** Floret pentagonal, P-pentomino and Cairo pentagonal have stronger support than the uniform sets in the hardest tier. Try substituting a mirrored P in a concave pocket, or checking whether a locally neat triangle leaves a parity mismatch and a forced dead end. Chirality, parity and pocket traps are hypotheses. The scripts recorded solves, not causes. Chair finished mid-table. Elongated triangular came last with no A solves and no scorable B rows. B solved every scorable start for Truncated square and Rhombitrihexagonal, but very few were scorable.
 
-Authors can supply the opening picture, stable IDs, graph, player or automatic cause, solve and blockage flags, history destinations and pause events. They can inject a calm rule, Bound factors and Shatter pace. Still needed are human comparisons of choice quality and held loss, touch tests for flips and last-instant rescues, and listening and accessibility tests for cue clarity. No audio was produced here.
+**Unranked.** Among the other 18, Hat + Turtle and Tile (1,1) lack complete A rows. Domino, Triangles, Squares and Hexagons are excluded controls. Twelve sets including Hat, Turtle and Sphinx went unplayed. Keep all neutral until better evidence arrives.
+
+Fairness prefers broad tiers because neighbouring ranks can swap on a single solve. With optional `LADDER_PERMILLE`, only Bound freezes floor(total × factor / 1000) on the first solved player finish. The modest spread keeps the junction central. Empty `RANK_PERMILLE` remains the default at 1000‰ everywhere. Before recommending the adjustment generally, compare human substitutions on matched starts, separate touch misses from fit errors and test last-instant rescues, cue accessibility and sound with listeners.

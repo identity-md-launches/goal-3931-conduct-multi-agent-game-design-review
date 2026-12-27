@@ -32,6 +32,17 @@ const hook = attachAuthorHook(scorer, {
 hook.boardOpened({ boardId: 'b1', historyEntryId: 'e0', mode: 'Grow', setIndex: 12, tiles })
 ```
 
+## Optional Bound (Puzzle) ladder
+
+The [scripted ladder](DIFFICULTY-LADDER.md) ranks 25 of 43 sets. The other 18
+stay neutral. By default all sets use 1000‰. To adjust only the first solved
+Bound result, add `LADDER_PERMILLE` to the quick-start import and replace the
+scorer line with the following. Use the live one-based `setIndex`.
+
+```js
+const scorer = createScorer({ ranks: LADDER_PERMILLE })
+```
+
 ## Author call sites
 
 There is **no public scoring hook** in the live game
@@ -123,7 +134,7 @@ redo. Each logical event yields each name at most once and at most one audio ID.
 | --- | --- |
 | Free-Lay, Grow, Bound, Locked | None by default (calm drawer closed, `calmCues: false`). With `calmCues`, a new kind on a player lay gets `slowRingFade`, or `staticOutline` under reduced motion. Never on repeats, removals, undo or idle. |
 | Fill, Stepped, Clear, Follow | None, ever. |
-| Shatter | `heldText` + `dashedIslands` when points are held; `bankText` + `cleanOutline` when banked; `settledBarFade` (`settledBar` reduced) on settle; `lowClock` visual only when the clock first drops below 3000 ms; silent `expiredText`. Pace `off` removes clock cues. |
+| Shatter | `heldText` + `dashedIslands` when points are held; `bankText` + `cleanOutline` when banked; `settledBarFade` (`settledBar` reduced) on settle; `lowClock` visual only when the active clock crosses below 3000 ms; silent `expiredText`. Pace `off` removes clock cues. |
 
 Audio is semantic IDs only: `held`, `bank`, `settled`. They appear only with
 `audioEnabled: true` and `muted: false`. There are no samples, notes, synthesis
@@ -166,7 +177,7 @@ not evidence of human play. Audio cues are logged as IDs; nothing plays.
 Built-in Node test runner (Node 18+), no install:
 
 ```sh
-node --test test/scoring/geometry.test.mjs test/scoring/pot.test.mjs test/scoring/core.test.mjs test/scoring/integration.test.mjs
+node --test
 ```
 
 `test/scoring/integration.test.mjs` covers hook grouping, duplicate delivery,
