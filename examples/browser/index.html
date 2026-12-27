@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Latch &amp; Pot scorer — offline author demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 1.5rem; color: #223; background: #f7f6f2; }
+  fieldset { display: inline-block; margin: 0 .5rem .5rem 0; border: 1px solid #ccd; }
+  svg { background: #fff; border: 1px solid #ccd; display: block; margin: .5rem 0; }
+  .cell { fill: #fff; stroke: #e3e3ea; cursor: pointer; }
+  .tile { stroke: #445; stroke-width: 1.5; cursor: pointer; }
+  .c0 { fill: #9fc5e8; } .c1 { fill: #f9cb9c; } .c2 { fill: #b6d7a8; }
+  .ring { fill: none; stroke: #6a8; stroke-width: 3; }
+  .ring.fade { animation: fade 2.4s ease-out forwards; }
+  .dashed .tile { stroke-dasharray: 6 4; }
+  .clean { outline: 3px solid #6a8; }
+  .low { box-shadow: inset 0 0 0 3px #d9a400; }   /* steady tint, never flashing */
+  #bar { height: 6px; background: #6a8; width: 0; }
+  #bar.fade { transition: opacity 1.6s; opacity: .35; }
+  #status, #cues { font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  #cues { max-height: 12rem; overflow: auto; background: #fff; border: 1px solid #ccd; padding: .5rem; }
+  @keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ring.fade { animation: none; } #bar.fade { transition: none; } }
+</style>
+</head>
+<body>
+<h1>Latch &amp; Pot scorer — offline author demo</h1>
+<p>Synthetic squares only: not a reconstruction of the live game and not evidence of human play.
+No audio is played; audio cues appear as semantic IDs in the log.</p>
+<fieldset><legend>Mode</legend>
+  <select id="mode"><option>Free-Lay</option><option>Grow</option><option>Fill</option><option>Shatter</option></select>
+  <select id="pace" title="Shatter pace"><option>standard</option><option>relaxed</option><option>off</option></select>
+  <button id="new">New board</button> <button id="reset">Reset (same size)</button>
+</fieldset>
+<fieldset><legend>Cues</legend>
+  <label><input type="checkbox" id="calmCues"> calm cues</label>
+  <label><input type="checkbox" id="audioEnabled"> audio IDs</label>
+  <label><input type="checkbox" id="muted"> muted</label>
+  <label><input type="checkbox" id="reducedMotion"> reduced motion</label>
+</fieldset>
+<fieldset><legend>History / time</legend>
+  <button id="undo">Undo</button> <button id="redo">Redo</button>
+  <label><input type="checkbox" id="menu"> menu open (pause)</label>
+</fieldset>
+<div id="bar"></div>
+<svg id="board" width="420" height="300" viewBox="0 0 300 200"></svg>
+<div id="status"></div>
+<h2>Cues</h2>
+<div id="cues"></div>
+<script type="module" src="./demo.mjs"></script>
+</body>
+</html>
